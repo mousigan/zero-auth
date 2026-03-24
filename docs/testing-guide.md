@@ -1,4 +1,4 @@
-# AntiGravity Testing & Verification Guide
+# ZeroAuth Testing & Verification Guide
 
 Follow these steps to verify the Zero-Trust Continuous Authentication system.
 

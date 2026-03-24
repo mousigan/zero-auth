@@ -1,0 +1,4 @@
+[req] 
+req_extensions = SAN 
+[SAN] 
+subjectAltName=DNS:localhost,DNS:antigravity-app,IP:127.0.0.1 

@@ -1,80 +1,86 @@
-# AntiGravity Project File Tree
+# Complete Project File Tree
 
 ```text
 AntiGravity/
+├── .env
 ├── .env.template
+├── AntiGravity_MASTER_BUILD_FINAL.docx
 ├── Dockerfile
-├── docker-compose.yml
-├── pom.xml
-├── scripts/
-│   └── generate-certs.sh
-├── nginx/
-│   ├── Dockerfile
-│   └── nginx.conf
+├── README.md
 ├── anomaly_service/
 │   ├── Dockerfile
 │   ├── app.py
 │   ├── model_store.py
+│   ├── models/
 │   └── requirements.txt
+├── certs/
+│   ├── ca.crt
+│   ├── ca.key
+│   ├── ca.srl
+│   ├── server-ext.cnf
+│   ├── server.crt
+│   ├── server.csr
+│   ├── server.key
+│   └── clients/
+├── docker-compose.yml
+├── docs/
+│   ├── complete-file-tree.md
+│   └── testing-guide.md
+├── file-tree.md
+├── frontend/
+│   ├── EnrollmentFlow.js
+│   ├── KeystrokeCollector.js
+│   └── ag-fetch.js
+├── nginx/
+│   ├── Dockerfile
+│   ├── ca.crt
+│   └── nginx.conf
+├── pom.xml
+├── scripts/
+│   ├── gen-certs-win.bat
+│   └── generate-certs.sh
 ├── src/
 │   └── main/
-│       ├── java/com/zeroauth/
-│       │   ├── AntiGravityApplication.java
-│       │   ├── behavioral/
-│       │   │   └── KeystrokeDynamicsAnalyzer.java
-│       │   ├── config/
-│       │   │   ├── RedisConfig.java
-│       │   │   ├── SchedulingConfig.java
-│       │   │   ├── SecurityConfig.java
-│       │   │   └── SslConfig.java
-│       │   ├── controller/
-│       │   │   ├── AuthController.java
-│       │   │   ├── CertificateManagementController.java
-│       │   │   ├── MtlsEnrollController.java
-│       │   │   └── PolicyExplainController.java
-│       │   ├── dto/
-│       │   │   └── (Auth, Policy, mTLS DTOs...)
-│       │   ├── event/
-│       │   │   ├── CertificateRevokedEvent.java
-│       │   │   └── PolicyDecisionEvent.java
-│       │   ├── filter/
-│       │   │   ├── ContinuousAuthenticationFilter.java
-│       │   │   ├── JwtAuthenticationFilter.java
-│       │   │   └── MtlsPreAuthFilter.java
-│       │   ├── model/
-│       │   │   ├── BehaviorData.java
-│       │   │   ├── DeviceCertificate.java
-│       │   │   ├── User.java
-│       │   │   └── PolicyAuditLog.java
-│       │   ├── mtls/
-│       │   │   └── MtlsCertificateExtractor.java
-│       │   ├── repository/
-│       │   │   └── (User, Cert, Audit Repos...)
-│       │   ├── risk/
-│       │   │   └── RiskEngineService.java
-│       │   ├── service/
-│       │   │   ├── AuthService.java
-│       │   │   ├── BehaviorEmbeddingService.java
-│       │   │   ├── BehaviorProfileService.java
-│       │   │   ├── CertificateIssuanceService.java
-│       │   │   ├── CertificateRevocationService.java
-│       │   │   └── PolicyAuditService.java
-│       │   └── ztna/
-│       │       ├── PolicyDecisionPoint.java
-│       │       ├── ResourcePolicy.java
-│       │       └── SessionWindowEvaluator.java
+│       ├── java/
+│       │   └── com/
+│       │       └── zeroauth/
+│       │           ├── ZeroAuthApplication.java
+│       │           ├── behavioral/
+│       │           │   └── KeystrokeDynamicsAnalyzer.java
+│       │           ├── config/
+│       │           │   ├── RedisConfig.java
+│       │           │   ├── SchedulingConfig.java
+│       │           │   ├── SecurityConfig.java
+│       │           │   └── SslConfig.java
+│       │           ├── controller/
+│       │           │   ├── AuthController.java
+│       │           │   └── DeviceController.java
+│       │           ├── dto/
+│       │           │   ├── AuthRequest.java
+│       │           │   ├── AuthResponse.java
+│       │           │   └── DeviceInfo.java
+│       │           ├── entity/
+│       │           │   ├── Device.java
+│       │           │   └── User.java
+│       │           ├── repository/
+│       │           │   ├── DeviceRepository.java
+│       │           │   └── UserRepository.java
+│       │           ├── security/
+│       │           │   ├── JwtService.java
+│       │           │   └── TotpService.java
+│       │           ├── service/
+│       │           │   ├── AuthService.java
+│       │           │   ├── ContinuousAuthService.java
+│       │           │   └── RiskEngine.java
+│       │           └── util/
+│       │               └── EncryptionUtils.java
 │       └── resources/
 │           ├── application.properties
-│           ├── db/migration/
-│           │   ├── V1__init.sql
-│           │   ├── V2__behavioral.sql
-│           │   ├── V3__certificates.sql
-│           │   └── V4__audit.sql
-│           └── static/js/
-│               ├── KeystrokeCollector.js
-│               ├── mtls-fetch.js
-│               └── MtlsEnrollmentFlow.js
-└── docs/
-    ├── testing-guide.md
-    └── complete-file-tree.md
+│           ├── db/
+│           │   └── migration/
+│           │       └── V1__Init.sql
+│           ├── keystore.p12
+│           └── truststore.p12
+├── target/
+└── testing-guide.md
 ```
